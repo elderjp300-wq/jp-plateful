@@ -2,12 +2,12 @@ import type { ReactNode } from 'react'
 import type { Category } from './types'
 
 const TINT: Record<Category, string> = {
-  swallow: '#f7e2c4',
-  beans: '#f3d9cf',
-  grain: '#f6efc9',
-  tuber: '#e3efcf',
-  fish: '#d4e8ee',
-  special: '#f2d5d5',
+  swallow: 'var(--t-swallow)',
+  beans: 'var(--t-beans)',
+  grain: 'var(--t-grain)',
+  tuber: 'var(--t-tuber)',
+  fish: 'var(--t-fish)',
+  special: 'var(--t-special)',
 }
 const SOUP = ['#d9531e', '#4c9a4f', '#f3ead2', '#8c4a26', '#e08a1e']
 const RICE = ['#f6f1e4', '#e2672b', '#e9c45a']
@@ -25,8 +25,8 @@ function Bowl() {
   return (
     <>
       <ellipse cx="60" cy="81" rx="40" ry="5" fill="#000" opacity=".1" />
-      <path d="M16 46H104Q104 78 60 78Q16 78 16 46Z" fill="#fff" />
-      <ellipse cx="60" cy="46" rx="44" ry="9" fill="#fff" stroke="#d6dccb" strokeWidth="1.5" />
+      <path d="M16 46H104Q104 78 60 78Q16 78 16 46Z" style={{ fill: 'var(--bowl)' }} />
+      <ellipse cx="60" cy="46" rx="44" ry="9" strokeWidth="1.5" style={{ fill: 'var(--bowl)', stroke: 'var(--bowl-edge)' }} />
     </>
   )
 }
@@ -35,8 +35,8 @@ function Plate() {
   return (
     <>
       <ellipse cx="60" cy="80" rx="46" ry="5" fill="#000" opacity=".1" />
-      <ellipse cx="60" cy="62" rx="50" ry="16" fill="#fff" stroke="#d6dccb" strokeWidth="1.5" />
-      <ellipse cx="60" cy="62" rx="40" ry="11" fill="#f4f4ee" />
+      <ellipse cx="60" cy="62" rx="50" ry="16" strokeWidth="1.5" style={{ fill: 'var(--bowl)', stroke: 'var(--bowl-edge)' }} />
+      <ellipse cx="60" cy="62" rx="40" ry="11" style={{ fill: 'var(--bowl-in)' }} />
     </>
   )
 }

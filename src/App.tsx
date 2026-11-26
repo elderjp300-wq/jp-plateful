@@ -5,6 +5,7 @@ import type { Category, Dish } from './types'
 
 type Tab = 'home' | 'week' | 'all'
 type Slot = Category | 'new'
+type Theme = 'auto' | 'light' | 'dark'
 
 const DAYS: { d: string; c: Slot }[] = [
   { d: 'Mon', c: 'swallow' },
@@ -114,6 +115,26 @@ export default function App() {
   const [onlyNew, setOnlyNew] = useState(false)
   const [open, setOpen] = useState<string | null>(null)
   const [toast, setToast] = useState('')
+  const [settings, setSettings] = useState(false)
+  const [theme, setTheme] = useState<Theme>(() => {
+    try {
+      const v = localStorage.getItem('plateful:theme')
+      return v === 'light' || v === 'dark' ? v : 'auto'
+    } catch {
+      return 'auto'
+    }
+  })
+  const chooseTheme = (v: Theme) => {
+    setTheme(v)
+    if (v === 'auto') delete document.documentElement.dataset.theme
+    else document.documentElement.dataset.theme = v
+    try {
+      if (v === 'auto') localStorage.removeItem('plateful:theme')
+      else localStorage.setItem('plateful:theme', v)
+    } catch {
+      /* storage unavailable */
+    }
+  }
   const toastTimer = useRef<number | undefined>(undefined)
   const { cooked, toggle } = useCooked()
   const t = todayIndex()
@@ -170,7 +191,10 @@ export default function App() {
 
   return (
     <main>
-      <h1>Plateful</h1>
+      <header className="top">
+        <h1>Plateful</h1>
+        <button className="gear" aria-label="Settings" onClick={() => setSettings(true)}>⚙</button>
+      </header>
       <p className="sub">Stop guessing. Let the day decide, and try something new.</p>
 
       <div className="tabs" role="tablist">
@@ -265,6 +289,23 @@ export default function App() {
           onMark={() => mark(openDish)}
           onToday={() => { setPick(openDish); setOpen(null); setTab('home') }}
         />
+      )}
+      {settings && (
+        <div className="scrim" onClick={() => setSettings(false)}>
+          <div className="sheet" role="dialog" aria-modal="true" aria-label="Settings" onClick={(e) => e.stopPropagation()}>
+            <button className="x" aria-label="Close" onClick={() => setSettings(false)}>✕</button>
+            <h2>Settings</h2>
+            <h3>Theme</h3>
+            <div className="seg">
+              {(['auto', 'light', 'dark'] as Theme[]).map((v) => (
+                <button key={v} aria-pressed={theme === v} onClick={() => chooseTheme(v)}>
+                  {v === 'auto' ? 'Auto' : v === 'light' ? 'Light' : 'Dark'}
+                </button>
+              ))}
+            </div>
+            <p className="muted">Auto follows your phone. Your choice is saved on this device.</p>
+          </div>
+        </div>
       )}
       {toast && <div className="toast" role="status">{toast}</div>}
     </main>
