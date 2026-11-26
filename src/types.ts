@@ -7,4 +7,5 @@ export interface Dish {
   country: string
   region: string
   blurb: string
+  ingredients: string[]
 }
